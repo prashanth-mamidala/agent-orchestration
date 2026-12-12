@@ -1,0 +1,50 @@
+{
+  "run_id": "L4-c_edit_then_approve-20261211T161504-9a3204",
+  "experiment": "L4",
+  "variant": "c_edit_then_approve",
+  "date_utc": "2026-12-11T16:15:04+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "assigned_reviewer": "reviewer-001",
+    "max_invalid_attempts": 2,
+    "gate_validation": true,
+    "checkpointer": "InMemorySaver",
+    "model": "FakeListChatModel"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "responses": [
+      {
+        "decision": "edit",
+        "reviewer": "reviewer-001",
+        "draft_version": 1,
+        "edited_text": "FICTIONAL EDITED DRAFT v2: request conservative-therapy log before approval (fictional)"
+      },
+      {
+        "decision": "approve",
+        "reviewer": "reviewer-001",
+        "draft_version": 2
+      }
+    ]
+  },
+  "expected": "Edit at v1 creates v2 and a second interrupt offering v2 with the edited text; approval of v2 sends exactly one notice, keyed v2 (no v1 notice).",
+  "observed": "{'final': 'approved', 'audit': ['draft:v1', 'review:edit:reviewer-001:v1', 'edit_applied:v2', 'review:approve:reviewer-001:v2', 'notify:v2'], 'versions_offered': [1, 2], 'steps': [{'response': {'decision': 'edit', 'reviewer': 'reviewer-001', 'draft_version': 1, 'edited_text': 'FICTIONAL EDITED DRAFT v2: request conservative-therapy log before approval (fictional)'}, 'notices_after': 0, 'interrupted_again': True, 'gate_result': 'valid', 'final': None}, {'response': {'decision': 'approve', 'reviewer': 'reviewer-001', 'draft_version': 2}, 'notices_after': 1, 'interrupted_again': False, 'gate_result': 'valid', 'final': 'approved'}], 'draft': 'FICTIONAL EDITED DRAFT v2: request conservative-therapy log before approval (fictional)', 'draft_version': 2, 'finished': True, 'ledger': ['CASE-0001:notice:v2'], 'gate_violations': 0}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L4-c_edit_then_approve-20261211T161504-9a3204.json",
+  "limits": "Synthetic case, InMemorySaver, scripted reviewer responses in one process; the gate rules are this lab's application code, not a framework feature or a legal requirement.",
+  "claim_supported": "Mechanism claim: what the graph does with each kind of reviewer response in the pinned version; no claim about real reviewer behaviour or agreement."
+}

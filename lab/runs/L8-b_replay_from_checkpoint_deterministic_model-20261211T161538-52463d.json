@@ -1,0 +1,40 @@
+{
+  "run_id": "L8-b_replay_from_checkpoint_deterministic_model-20261211T161538-52463d",
+  "experiment": "L8",
+  "variant": "b_replay_from_checkpoint_deterministic_model",
+  "date_utc": "2026-12-11T16:15:38+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "repeats": 20,
+    "case": "CASE-0001",
+    "model": "deterministic",
+    "replay_from": "checkpoint before draft"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "approval": {
+      "decision": "approve",
+      "reviewer": "reviewer-001"
+    }
+  },
+  "expected": "Replay 20 times from the checkpoint taken before the draft step (deterministic model): each replay re-executes only draft and reaches the same interrupt (path ['draft','__interrupt__'], 2 steps); intake and eligibility are NOT re-executed; the replayed draft equals the original; the model is attempted 1 + 20 times in total (replay re-executes, it does not read a cache; S3-29).",
+  "observed": "{\"table3\": {\"route_consistency\": {\"numerator\": 20, \"denominator\": 20, \"unit\": \"runs\", \"value\": 1.0}, \"output_consistency_vs_original\": {\"numerator\": 20, \"denominator\": 20, \"unit\": \"runs\", \"value\": 1.0}, \"step_count_per_replay\": 1, \"replay_latency\": {\"n\": 20, \"mean_ms\": 0.714, \"median_ms\": 0.701, \"p95_ms\": 0.826, \"min_ms\": 0.623, \"max_ms\": 0.84}, \"tokens_proxy_per_replay\": 11, \"cost\": \"N/A (fake model, no billing)\"}, \"nodes_executed_during_replays\": {\"draft\": 20, \"human_review\": 20}, \"model_attempts_total\": 21}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L8-b_replay_from_checkpoint_deterministic_model-20261211T161538-52463d.json",
+  "limits": "One fixed synthetic case, deterministic fake model, trivial in-process nodes, InMemorySaver, local machine. Latency is elapsed time of this lab's code only and says nothing about real turnaround; cost is N/A; tokens are a whitespace proxy; consistency here means the same stand-in code gives the same path or output, not clinical correctness.",
+  "claim_supported": "Mechanism claim about replay, fork and run-to-run consistency in the pinned versions; not a performance, cost or accuracy claim."
+}
