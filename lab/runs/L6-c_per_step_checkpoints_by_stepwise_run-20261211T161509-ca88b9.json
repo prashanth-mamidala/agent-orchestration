@@ -1,0 +1,37 @@
+{
+  "run_id": "L6-c_per_step_checkpoints_by_stepwise_run-20261211T161509-ca88b9",
+  "experiment": "L6",
+  "variant": "c_per_step_checkpoints_by_stepwise_run",
+  "date_utc": "2026-12-11T16:15:09+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "framework": "autogen-agentchat 0.7.5",
+    "team": "RoundRobinGroupChat",
+    "model": "ReplayChatCompletionClient",
+    "termination": "MaxMessageTermination(1) | text mentions"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "thread_id": "thread-case-0001"
+  },
+  "expected": "BUILT. Terminating after each message (MaxMessageTermination(1)) and calling run() repeatedly lets the application save after every step: five checkpoints (task, intake, eligibility, draft, review_gate) in order; the model is called once. Persistence layer written by the application: counted in observed.",
+  "observed": "{\"built\": \"yes\", \"blocker\": \"none\", \"phase\": {\"pid\": 51544, \"steps\": [[\"user\"], [\"intake\"], [\"eligibility\"], [\"draft\"], [\"review_gate\"]], \"seqs\": [1, 2, 3, 4, 5], \"stop\": \"Maximum number of messages 1 reached, current message count: 1, Text 'AWAITING_REVIEW' mentioned\", \"state\": {\"agents\": [\"intake\", \"eligibility\", \"draft\", \"review_gate\", \"notify\"], \"manager_keys\": [\"type\", \"version\", \"message_thread\", \"current_turn\", \"next_speaker_index\"], \"next_speaker_index\": 4, \"thread_sources\": [\"user\", \"intake\", \"eligibility\", \"draft\", \"review_gate\"], \"agent_container_keys\": [\"agent_state\", \"message_buffer\", \"type\", \"version\"]}}, \"application_written_persistence_lines\": 36, \"langgraph_comparison\": \"L2 used the provided SqliteSaver: 0 persistence lines written\"}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L6-c_per_step_checkpoints_by_stepwise_run-20261211T161509-ca88b9.json",
+  "limits": "AutoGen 0.7.5 (archived; last release), RoundRobinGroupChat with deterministic custom agents and ReplayChatCompletionClient, SQLite store written by the application, local machine. Says nothing about GraphFlow (experimental), SelectorGroupChat, other AutoGen versions, or Microsoft Agent Framework.",
+  "claim_supported": "Mechanism claim about what an application can or cannot build on AutoGen 0.7.5 save_state/load_state; not a ranking and not evidence about production use."
+}

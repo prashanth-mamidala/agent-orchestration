@@ -1,0 +1,36 @@
+{
+  "run_id": "L5-d_case_isolation_by_convention-20261211T161505-d0300c",
+  "experiment": "L5",
+  "variant": "d_case_isolation_by_convention",
+  "date_utc": "2026-12-11T16:15:05+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "namespaces": [
+      "cases/CASE-0001/notes",
+      "cases/CASE-0002/notes"
+    ]
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001"
+  },
+  "expected": "Searching ('cases','CASE-0001','notes') returns only that case's note; a broad prefix ('cases',) returns both cases' notes; any code holding the store can read CASE-0002's namespace directly. So namespaces separate cases only by convention, and access control must be added by the application.",
+  "observed": "{'own_prefix': ['case note one'], 'broad_prefix': ['case note one', 'case note two'], 'direct_read_of_other_case': 'case note two'}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L5-d_case_isolation_by_convention-20261211T161505-d0300c.json",
+  "limits": "Fictional policy text, InMemoryStore with a hashed bag-of-words stand-in embedding (pure-Python vectors, no NumPy), local machine. Shows mechanics only: retrieval quality, access control and legal retention are not tested.",
+  "claim_supported": "Mechanism claim about LangGraph memory components in the pinned version; no claim about retrieval quality, medical necessity or retention law."
+}

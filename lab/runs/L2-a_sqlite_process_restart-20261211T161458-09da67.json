@@ -1,0 +1,41 @@
+{
+  "run_id": "L2-a_sqlite_process_restart-20261211T161458-09da67",
+  "experiment": "L2",
+  "variant": "a_sqlite_process_restart",
+  "date_utc": "2026-12-11T16:14:58+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "backend": "SqliteSaver (file)",
+    "thread_id": "thread-case-0001",
+    "durability": "default",
+    "model": "FakeListChatModel"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "resume_value": {
+      "decision": "approve",
+      "reviewer": "reviewer-001",
+      "draft_version": 1
+    }
+  },
+  "expected": "SQLite backend, two OS processes. Process 1 runs to the interrupt. Process 2 (new PID, new saver on the same file) sees next=['human_review'] with prior checkpoints intact, resumes, finishes. Model called once in total; keyed notice sent once; the non-idempotent ticket effect appears twice (re-execution).",
+  "observed": "{\"p1\": {\"phase\": \"start\", \"pid\": 51483, \"interrupted\": true, \"after\": {\"pid\": 51483, \"next\": [\"human_review\"], \"values_keys\": [\"audit\", \"case_id\", \"draft\", \"draft_version\", \"eligibility\"], \"audit\": [\"intake\", \"eligibility\", \"draft\"], \"n_checkpoints\": 5, \"checkpoint_ids\": [\"1f1f57e0-2037-63de-8003-d65b2a611c44\", \"1f1f57e0-2031-6952-8002-03835c033849\", \"1f1f57e0-2030-69d0-8001-7e330393d75e\", \"1f1f57e0-202d-6cd0-8000-82d6d0abfd29\", \"1f1f57e0-202c-6952-bfff-b16f2e5b09ce\"]}}, \"p2\": {\"phase\": \"resume\", \"pid\": 51484, \"before\": {\"pid\": 51484, \"next\": [\"human_review\"], \"values_keys\": [\"audit\", \"case_id\", \"draft\", \"draft_version\", \"eligibility\"], \"audit\": [\"intake\", \"eligibility\", \"draft\"], \"n_checkpoints\": 5, \"checkpoint_ids\": [\"1f1f57e0-2037-63de-8003-d65b2a611c44\", \"1f1f57e0-2031-6952-8002-03835c033849\", \"1f1f57e0-2030-69d0-8001-7e330393d75e\", \"1f1f57e0-202d-6cd0-8000-82d6d0abfd29\", \"1f1f57e0-202c-6952-bfff-b16f2e5b09ce\"]}, \"final\": \"approved\", \"after\": {\"pid\": 51484, \"next\": [], \"values_keys\": [\"audit\", \"case_id\", \"draft\", \"draft_version\", \"eligibility\", \"final\", \"reviewer_decision\"], \"audit\": [\"intake\", \"eligibility\", \"draft\", \"review:approve:reviewer-001\", \"notify\"], \"n_checkpoints\": 7, \"checkpoint_ids\": [\"1f1f57e0-294b-6d12-8005-19caf5db2e09\", \"1f1f57e0-2949-662a-8004-7ba12695c473\", \"1f1f57e0-2037-63de-8003-d65b2a611c44\", \"1f1f57e0-2031-6952-8002-03835c033849\", \"1f1f57e0-2030-69d0-8001-7e330393d75e\", \"1f1f57e0-202d-6cd0-8000-82d6d0abfd29\", \"1f1f57e0-202c-6952-bfff-b16f2e5b09ce\"]}}, \"ledger_kinds\": [\"model_call\", \"review_ticket_NONIDEMPOTENT\", \"review_ticket_keyed\", \"review_ticket_NONIDEMPOTENT\", \"notice_sent\"]}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L2-a_sqlite_process_restart-20261211T161458-09da67.json",
+  "limits": "Single synthetic case, SQLite file backend and in-memory backend, local machine; says nothing about Postgres, scale or real latency.",
+  "claim_supported": "Mechanism claim about resume, thread identity and re-execution in the pinned version; not evidence of production durability."
+}

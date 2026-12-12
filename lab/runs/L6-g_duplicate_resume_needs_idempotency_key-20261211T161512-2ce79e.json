@@ -1,0 +1,38 @@
+{
+  "run_id": "L6-g_duplicate_resume_needs_idempotency_key-20261211T161512-2ce79e",
+  "experiment": "L6",
+  "variant": "g_duplicate_resume_needs_idempotency_key",
+  "date_utc": "2026-12-11T16:15:12+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "framework": "autogen-agentchat 0.7.5",
+    "team": "RoundRobinGroupChat",
+    "model": "ReplayChatCompletionClient",
+    "resumes_from_seq": 1,
+    "nosave": true
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "thread_id": "thread-case-0001"
+  },
+  "expected": "Two resumes from the SAME checkpoint (a crash after the effect, before the new state was saved) run the notify step twice: notice_attempt (unkeyed) == 2, notice_sent (idempotency-keyed) == 1. AutoGen offers no pending-writes record; deduplication is the application's job.",
+  "observed": "{\"built\": \"yes (with application idempotency key)\", \"blocker\": \"none\", \"r1\": [\"reviewer\", \"notify\"], \"r2\": [\"reviewer\", \"notify\"], \"ledger\": {\"model_call\": 1, \"notice_attempt\": 2, \"notice_sent\": 1}}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L6-g_duplicate_resume_needs_idempotency_key-20261211T161512-2ce79e.json",
+  "limits": "AutoGen 0.7.5 (archived; last release), RoundRobinGroupChat with deterministic custom agents and ReplayChatCompletionClient, SQLite store written by the application, local machine. Says nothing about GraphFlow (experimental), SelectorGroupChat, other AutoGen versions, or Microsoft Agent Framework.",
+  "claim_supported": "Mechanism claim about what an application can or cannot build on AutoGen 0.7.5 save_state/load_state; not a ranking and not evidence about production use."
+}

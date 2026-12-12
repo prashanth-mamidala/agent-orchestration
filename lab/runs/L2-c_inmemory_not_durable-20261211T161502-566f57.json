@@ -1,0 +1,34 @@
+{
+  "run_id": "L2-c_inmemory_not_durable-20261211T161502-566f57",
+  "experiment": "L2",
+  "variant": "c_inmemory_not_durable",
+  "date_utc": "2026-12-11T16:15:02+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "backend": "InMemorySaver",
+    "thread_id": "thread-case-0001"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001"
+  },
+  "expected": "InMemorySaver does not survive a process restart: process 2 sees no state for the same thread_id.",
+  "observed": "{\"p1\": {\"phase\": \"start\", \"pid\": 51489, \"interrupted\": true, \"after\": {\"pid\": 51489, \"next\": [\"human_review\"], \"values_keys\": [\"audit\", \"case_id\", \"draft\", \"draft_version\", \"eligibility\"], \"audit\": [\"intake\", \"eligibility\", \"draft\"], \"n_checkpoints\": 5, \"checkpoint_ids\": [\"1f1f57e0-44d5-62ea-8003-211ccfb69b60\", \"1f1f57e0-44cf-6eda-8002-98240417067a\", \"1f1f57e0-44cf-6372-8001-a878450104f5\", \"1f1f57e0-44ce-66d4-8000-c5b9e4a40866\", \"1f1f57e0-44cd-682e-bfff-19e26920bc2f\"]}}, \"p2\": {\"phase\": \"probe\", \"pid\": 51490, \"after\": {\"pid\": 51490, \"next\": [], \"values_keys\": [], \"audit\": [], \"n_checkpoints\": 0, \"checkpoint_ids\": []}}}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L2-c_inmemory_not_durable-20261211T161502-566f57.json",
+  "limits": "Single synthetic case, SQLite file backend and in-memory backend, local machine; says nothing about Postgres, scale or real latency.",
+  "claim_supported": "Mechanism claim about resume, thread identity and re-execution in the pinned version; not evidence of production durability."
+}

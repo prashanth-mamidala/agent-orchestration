@@ -1,0 +1,41 @@
+{
+  "run_id": "L8-f_autogen_replay_from_application_checkpoint-20261211T161538-88f420",
+  "experiment": "L8",
+  "variant": "f_autogen_replay_from_application_checkpoint",
+  "date_utc": "2026-12-11T16:15:38+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "repeats": 10,
+    "case": "CASE-0001",
+    "framework": "autogen-agentchat 0.7.5",
+    "team": "RoundRobinGroupChat",
+    "replay_from": "application checkpoint 3"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "approval": {
+      "decision": "approve",
+      "reviewer": "reviewer-001"
+    }
+  },
+  "expected": "AutoGen 0.7.5 counterpart (application-built checkpoints from L6): 10 replays from the checkpoint taken after eligibility each re-execute draft then stop at the gate (path ['draft','review_gate'], 2 messages), outputs identical across replays, and the model is attempted once per replay (1 + 10 in total). Same fixture, same stand-in model; implementation effort (36 application-written persistence lines, L6 c) is reported separately from these runtime numbers.",
+  "observed": "{\"table3\": {\"route_consistency\": {\"numerator\": 10, \"denominator\": 10, \"unit\": \"runs\", \"value\": 1.0}, \"output_consistency\": {\"numerator\": 10, \"denominator\": 10, \"unit\": \"runs\", \"value\": 1.0}, \"step_count_per_replay\": 2, \"run_latency\": {\"n\": 10, \"mean_ms\": 1.488, \"median_ms\": 1.469, \"p95_ms\": 1.842, \"min_ms\": 1.384, \"max_ms\": 1.842}, \"load_state_latency\": {\"n\": 10, \"mean_ms\": 0.537, \"median_ms\": 0.512, \"p95_ms\": 0.638, \"min_ms\": 0.508, \"max_ms\": 0.638}, \"tokens_proxy_per_replay\": 11, \"cost\": \"N/A (replay client, no billing)\"}, \"model_calls_before_replays\": 1, \"model_calls_total\": 11}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L8-f_autogen_replay_from_application_checkpoint-20261211T161538-88f420.json",
+  "limits": "One fixed synthetic case, deterministic fake model, trivial in-process nodes, InMemorySaver, local machine. Latency is elapsed time of this lab's code only and says nothing about real turnaround; cost is N/A; tokens are a whitespace proxy; consistency here means the same stand-in code gives the same path or output, not clinical correctness.",
+  "claim_supported": "Mechanism claim about replay, fork and run-to-run consistency in the pinned versions; not a performance, cost or accuracy claim."
+}
