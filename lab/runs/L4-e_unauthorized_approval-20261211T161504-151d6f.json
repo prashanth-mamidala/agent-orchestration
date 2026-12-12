@@ -1,0 +1,49 @@
+{
+  "run_id": "L4-e_unauthorized_approval-20261211T161504-151d6f",
+  "experiment": "L4",
+  "variant": "e_unauthorized_approval",
+  "date_utc": "2026-12-11T16:15:04+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "assigned_reviewer": "reviewer-001",
+    "max_invalid_attempts": 2,
+    "gate_validation": true,
+    "checkpointer": "InMemorySaver",
+    "model": "FakeListChatModel"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "responses": [
+      {
+        "decision": "approve",
+        "reviewer": "reviewer-999",
+        "draft_version": 1
+      },
+      {
+        "decision": "approve",
+        "reviewer": "reviewer-001",
+        "draft_version": 1
+      }
+    ]
+  },
+  "expected": "Approval by a reviewer who is not the assigned one is blocked (gate_blocked:unauthorized), no notice, graph asks again; the assigned reviewer's approval then finishes with one notice.",
+  "observed": "{'final': 'approved', 'audit': ['draft:v1', 'gate_blocked:unauthorized', 'review:approve:reviewer-001:v1', 'notify:v1'], 'versions_offered': [1, 1], 'steps': [{'response': {'decision': 'approve', 'reviewer': 'reviewer-999', 'draft_version': 1}, 'notices_after': 0, 'interrupted_again': True, 'gate_result': 'unauthorized', 'final': None}, {'response': {'decision': 'approve', 'reviewer': 'reviewer-001', 'draft_version': 1}, 'notices_after': 1, 'interrupted_again': False, 'gate_result': 'valid', 'final': 'approved'}], 'draft': 'FICTIONAL DRAFT v1: recommend approve under fictional policy FP-MRI-001 v1', 'draft_version': 1, 'finished': True, 'ledger': ['CASE-0001:notice:v1'], 'gate_violations': 0}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L4-e_unauthorized_approval-20261211T161504-151d6f.json",
+  "limits": "Synthetic case, InMemorySaver, scripted reviewer responses in one process; the gate rules are this lab's application code, not a framework feature or a legal requirement.",
+  "claim_supported": "Mechanism claim: what the graph does with each kind of reviewer response in the pinned version; no claim about real reviewer behaviour or agreement."
+}

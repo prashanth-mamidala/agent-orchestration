@@ -1,0 +1,39 @@
+{
+  "run_id": "L7-c2_crash_after_notice_effect_manual_review_fallback-20261211T161519-4e764b",
+  "experiment": "L7",
+  "variant": "c2_crash_after_notice_effect_manual_review_fallback",
+  "date_utc": "2026-12-11T16:15:19+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "fault": "os._exit(137) after the notice effect",
+    "durability": "sync",
+    "recovery_policy": "manual"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "approval": {
+      "decision": "approve",
+      "reviewer": "reviewer-001"
+    }
+  },
+  "expected": "Hard crash in notify AFTER the keyed notice was recorded but before the step was checkpointed, durability='sync'. A new process finds notify pending with the approval and earlier audit intact; the manual-review policy ends the case in manual_review. Exactly ONE notice exists in the ledger (the fallback sends none), so there is no duplicate; the reviewer must reconcile that one notice already went out.",
+  "observed": "{\"exit_code_resume_process\": 137, \"recover\": {\"before\": {\"next\": [\"notify\"], \"audit\": [\"intake\", \"eligibility\", \"draft:v1\", \"review:approve:reviewer-001\"], \"has_draft\": true, \"reviewer_decision\": \"approve\", \"waiting_for_human\": false}, \"action\": \"escalated_to_manual_review\", \"final\": \"manual_review\", \"audit\": [\"intake\", \"eligibility\", \"draft:v1\", \"review:approve:reviewer-001\", \"escalated:app:crash recovery: run did not complete\", \"escalated:manual_review:crash recovery: run did not complete\"]}, \"ledger\": {\"model_attempt\": 1, \"notice_attempt\": 1, \"notice_sent\": 1}}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L7-c2_crash_after_notice_effect_manual_review_fallback-20261211T161519-4e764b.json",
+  "limits": "Synthetic pipeline, injected faults, local machine, SQLite file or in-memory checkpointer, deterministic stand-in model. Says nothing about real tool or model failure rates, other backends, or what a regulator would accept as a fallback.",
+  "claim_supported": "Mechanism claim about failure handling, state intactness and effect duplication in the pinned version; fallbacks to manual review are this lab's application policy."
+}

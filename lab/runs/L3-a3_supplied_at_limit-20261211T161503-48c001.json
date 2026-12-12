@@ -1,0 +1,44 @@
+{
+  "run_id": "L3-a3_supplied_at_limit-20261211T161503-48c001",
+  "experiment": "L3",
+  "variant": "a3_supplied_at_limit",
+  "date_utc": "2026-12-11T16:15:03+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "max_retries": 3,
+    "supply_at": 3,
+    "recursion_limit": 25
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "initial_evidence": [
+      "EV-NOTE",
+      "EV-IMAGING-ORDER"
+    ],
+    "required": [
+      "EV-NOTE",
+      "EV-PT-LOG",
+      "EV-IMAGING-ORDER"
+    ]
+  },
+  "expected": "Evidence arrives on request 3, exactly the limit: loop ends in draft, not manual_review; retries 3.",
+  "observed": "ok: {'case_id': 'CASE-0001', 'evidence_ids': ['EV-NOTE', 'EV-IMAGING-ORDER', 'EV-PT-LOG'], 'missing': [], 'retries': 3, 'status': 'drafted', 'trace': ['check', 'request#1', 'check', 'request#2', 'check', 'request#3', 'check', 'draft']}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L3-a3_supplied_at_limit-20261211T161503-48c001.json",
+  "limits": "Deterministic synthetic fixtures; evidence arrival is scripted. Proves routing and loop mechanics in this pinned version only.",
+  "claim_supported": "Mechanism claim about LangGraph routing, loop bounds and joins; no claim about real turnaround, denials or reviewer agreement."
+}

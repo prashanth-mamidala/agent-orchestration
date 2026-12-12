@@ -1,0 +1,34 @@
+{
+  "run_id": "L7-d_pending_writes_successful_branch_not_rerun-20261211T161515-d37104",
+  "experiment": "L7",
+  "variant": "d_pending_writes_successful_branch_not_rerun",
+  "date_utc": "2026-12-11T16:15:15+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "fault": "ToolUnavailable once in flaky_branch",
+    "retry_policy": null
+  },
+  "synthetic_input": {
+    "graph": "ok_branch || flaky_branch -> join"
+  },
+  "expected": "Pending writes (S3-15): two parallel nodes in one super-step, one fails once. After the failure, a second invoke(None) re-runs ONLY the failed node: ok_branch runs once in total, flaky_branch twice, and the join then completes.",
+  "observed": "{\"first_run\": \"ToolUnavailable: injected at parallel_b\", \"state_after_failure_next\": [\"flaky_branch\"], \"ledger\": {\"flaky_branch_run\": 2, \"ok_branch_run\": 1}, \"final\": {\"ok\": \"done\", \"flaky\": \"done\", \"joined\": \"yes\", \"audit\": [\"flaky_branch\", \"ok_branch\", \"join\"]}}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L7-d_pending_writes_successful_branch_not_rerun-20261211T161515-d37104.json",
+  "limits": "Synthetic pipeline, injected faults, local machine, SQLite file or in-memory checkpointer, deterministic stand-in model. Says nothing about real tool or model failure rates, other backends, or what a regulator would accept as a fallback.",
+  "claim_supported": "Mechanism claim about failure handling, state intactness and effect duplication in the pinned version; fallbacks to manual review are this lab's application policy."
+}

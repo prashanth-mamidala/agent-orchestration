@@ -1,0 +1,33 @@
+{
+  "run_id": "L1-b_parallel_reducer_merge-20261211T161455-f375f5",
+  "experiment": "L1",
+  "variant": "b_parallel_reducer_merge",
+  "date_utc": "2026-12-11T16:14:55+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "reducer": "pa_lab.reducers.dedupe_append"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001"
+  },
+  "expected": "Two parallel evidence nodes append overlapping IDs through dedupe_append. Final set == {EV-NOTE, EV-IMAGING-ORDER, EV-PT-LOG}, no duplicates. Order is recorded, not predicted.",
+  "observed": "ok: evidence_ids=['EV-NOTE', 'EV-PT-LOG', 'EV-IMAGING-ORDER']",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L1-b_parallel_reducer_merge-20261211T161455-f375f5.json",
+  "limits": "Synthetic two- and three-node graphs with deterministic nodes; proves mechanism behaviour in this pinned version only.",
+  "claim_supported": "Mechanism claim about LangGraph state-merge behaviour in the pinned version; no claim about clinical accuracy or real turnaround."
+}

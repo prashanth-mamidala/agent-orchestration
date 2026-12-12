@@ -1,0 +1,44 @@
+{
+  "run_id": "L3-a2_supplied_on_second_request-20261211T161503-3888ce",
+  "experiment": "L3",
+  "variant": "a2_supplied_on_second_request",
+  "date_utc": "2026-12-11T16:15:03+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "max_retries": 3,
+    "supply_at": 2,
+    "recursion_limit": 25
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "initial_evidence": [
+      "EV-NOTE",
+      "EV-IMAGING-ORDER"
+    ],
+    "required": [
+      "EV-NOTE",
+      "EV-PT-LOG",
+      "EV-IMAGING-ORDER"
+    ]
+  },
+  "expected": "Missing evidence arrives on request 2 (limit 3): check,request#1,check,request#2,check,draft; retries 2; status drafted.",
+  "observed": "ok: {'case_id': 'CASE-0001', 'evidence_ids': ['EV-NOTE', 'EV-IMAGING-ORDER', 'EV-PT-LOG'], 'missing': [], 'retries': 2, 'status': 'drafted', 'trace': ['check', 'request#1', 'check', 'request#2', 'check', 'draft']}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L3-a2_supplied_on_second_request-20261211T161503-3888ce.json",
+  "limits": "Deterministic synthetic fixtures; evidence arrival is scripted. Proves routing and loop mechanics in this pinned version only.",
+  "claim_supported": "Mechanism claim about LangGraph routing, loop bounds and joins; no claim about real turnaround, denials or reviewer agreement."
+}

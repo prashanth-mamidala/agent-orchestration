@@ -1,0 +1,41 @@
+{
+  "run_id": "L5-b_namespaced_policy_lookup-20261211T161505-d29d35",
+  "experiment": "L5",
+  "variant": "b_namespaced_policy_lookup",
+  "date_utc": "2026-12-11T16:15:05+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "namespace_root": [
+      "policies",
+      "northwind-fictional",
+      "FP-MRI-001"
+    ]
+  },
+  "synthetic_input": {
+    "case_dates": [
+      "2026-03-15",
+      "2026-09-01",
+      "2025-12-31"
+    ]
+  },
+  "expected": "Namespaced lookup returns exactly the item asked for (v1 and v2 differ); an absent version returns None; the application picks the version by date (2026-03-15 -> v1, 2026-09-01 -> v2, 2025-12-31 -> None); a search at the policy root WITHOUT a version returns both versions (hazard); a search with the version in the prefix returns only that version; a metadata filter status=active returns only v2 items.",
+  "observed": "{'v1_text': 'imaging order must be attached to the request (fictional clause)', 'v2_text': 'imaging order and visit note must be attached (fictional clause)', 'missing': None, 'by_date': {'2026-03-15': 'v1', '2026-09-01': 'v2', '2025-12-31': None}, 'root_prefix_versions': ['v1', 'v2'], 'v2_prefix_versions': ['v2'], 'filter_active_versions': ['v2']}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L5-b_namespaced_policy_lookup-20261211T161505-d29d35.json",
+  "limits": "Fictional policy text, InMemoryStore with a hashed bag-of-words stand-in embedding (pure-Python vectors, no NumPy), local machine. Shows mechanics only: retrieval quality, access control and legal retention are not tested.",
+  "claim_supported": "Mechanism claim about LangGraph memory components in the pinned version; no claim about retrieval quality, medical necessity or retention law."
+}

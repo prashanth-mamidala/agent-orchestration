@@ -1,0 +1,39 @@
+{
+  "run_id": "L8-c_replay_with_varying_model_differs-20261211T161538-ac0ba3",
+  "experiment": "L8",
+  "variant": "c_replay_with_varying_model_differs",
+  "date_utc": "2026-12-11T16:15:38+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "repeats": 20,
+    "case": "CASE-0001",
+    "model": "varying stand-in (output depends on call count)"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "approval": {
+      "decision": "approve",
+      "reviewer": "reviewer-001"
+    }
+  },
+  "expected": "Replay with a model stand-in whose output changes on every call (a stand-in for a live nondeterministic model): the replayed draft DIFFERS from the original (S3-28), the path is the same, and the earlier checkpoint's recorded state is unchanged by the replay. Recorded state is stable; re-executed output is not.",
+  "observed": "{\"original_draft\": \"FICTIONAL DRAFT v1: recommend approve under fictional policy FP-MRI-001 v1 [variant #1]\", \"replayed_draft\": \"FICTIONAL DRAFT v1: recommend approve under fictional policy FP-MRI-001 v1 [variant #2]\", \"replay_path\": [\"draft\", \"__interrupt__\"], \"earlier_checkpoint_unchanged\": true, \"route_consistency_original_vs_replay\": {\"numerator\": 1, \"denominator\": 1, \"unit\": \"replays\", \"value\": 1.0}}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L8-c_replay_with_varying_model_differs-20261211T161538-ac0ba3.json",
+  "limits": "One fixed synthetic case, deterministic fake model, trivial in-process nodes, InMemorySaver, local machine. Latency is elapsed time of this lab's code only and says nothing about real turnaround; cost is N/A; tokens are a whitespace proxy; consistency here means the same stand-in code gives the same path or output, not clinical correctness.",
+  "claim_supported": "Mechanism claim about replay, fork and run-to-run consistency in the pinned versions; not a performance, cost or accuracy claim."
+}
