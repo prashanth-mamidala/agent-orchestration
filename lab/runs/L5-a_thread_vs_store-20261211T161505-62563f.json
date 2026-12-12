@@ -1,0 +1,35 @@
+{
+  "run_id": "L5-a_thread_vs_store-20261211T161505-62563f",
+  "experiment": "L5",
+  "variant": "a_thread_vs_store",
+  "date_utc": "2026-12-11T16:15:05+00:00",
+  "code_version": "5a519c7e8b4ad09a",
+  "python": "3.12.14",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "config": {
+    "checkpointer": "InMemorySaver",
+    "store": "InMemoryStore"
+  },
+  "synthetic_input": {
+    "case_id": "CASE-0001",
+    "note": "N1"
+  },
+  "expected": "A note written in thread T1 is kept in T1's checkpointed state AND in the store. A new thread T2 for the same case reads the note from the store but its own thread state has no thread_note; T1's thread state is unchanged.",
+  "observed": "{'T2_result': {'case_id': 'CASE-0001', 'store_notes': ['N1']}, 'T1_state': {'case_id': 'CASE-0001', 'note': 'N1', 'thread_note': 'N1', 'store_notes': ['N1']}}",
+  "expectation_met": true,
+  "log_location": "/Users/pmamidala/Desktop/Chapter5/lab/runs/L5-a_thread_vs_store-20261211T161505-62563f.json",
+  "limits": "Fictional policy text, InMemoryStore with a hashed bag-of-words stand-in embedding (pure-Python vectors, no NumPy), local machine. Shows mechanics only: retrieval quality, access control and legal retention are not tested.",
+  "claim_supported": "Mechanism claim about LangGraph memory components in the pinned version; no claim about retrieval quality, medical necessity or retention law."
+}
