@@ -13,7 +13,7 @@
 - Run ID / date (UTC): `L1-a1_sequential_no_reducer-20261211T161455-0bc11e` / 2026-12-11T16:14:55+00:00
 - Configuration: `{"reducer": null, "topology": "sequential"}`
 - Synthetic input: `{"case_id": "CASE-0001"}`
-- Expected (declared before the run): Sequential writes to a key without a reducer: the later write replaces the earlier (docs, S3-09). Final eligibility == 'unknown'.
+- Expected (declared before the run): Sequential writes to a key without a reducer: the later write replaces the earlier (docs). Final eligibility == 'unknown'.
 - Observed: ok: {'case_id': 'CASE-0001', 'eligibility': 'unknown'}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L1-a1_sequential_no_reducer-20261211T161455-0bc11e.json`
 - Failure or limit: Synthetic two- and three-node graphs with deterministic nodes; proves mechanism behaviour in this pinned version only.
@@ -22,7 +22,7 @@
 - Run ID / date (UTC): `L1-a2_parallel_no_reducer-20261211T161455-099011` / 2026-12-11T16:14:55+00:00
 - Configuration: `{"reducer": null, "topology": "parallel fan-out from START"}`
 - Synthetic input: `{"case_id": "CASE-0001"}`
-- Expected (declared before the run): Two parallel nodes write different values to the same key with no reducer. Docs passages read say only 'replace' (S3-09); prior knowledge of LangGraph channels predicts InvalidUpdateError. Predicted: InvalidUpdateError.
+- Expected (declared before the run): Two parallel nodes write different values to the same key with no reducer. Docs passages read say only 'replace'; prior knowledge of LangGraph channels predicts InvalidUpdateError. Predicted: InvalidUpdateError.
 - Observed: error: InvalidUpdateError: At key 'eligibility': Can receive only one value per step. Use an Annotated key to handle multiple values.
 For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L1-a2_parallel_no_reducer-20261211T161455-099011.json`
@@ -59,7 +59,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L1-d_two_overwrites-20261211T161455-5c1cad` / 2026-12-11T16:14:55+00:00
 - Configuration: `{"reducer": "operator.add", "writes": "Overwrite x2"}`
 - Synthetic input: `{"initial_state": "empty (no fields set)"}`
-- Expected (declared before the run): Two parallel nodes both return Overwrite for the same key in one super-step: InvalidUpdateError (docs, S3-10).
+- Expected (declared before the run): Two parallel nodes both return Overwrite for the same key in one super-step: InvalidUpdateError (docs).
 - Observed: error: InvalidUpdateError: Can receive only one Overwrite value per super-step.
 For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L1-d_two_overwrites-20261211T161455-5c1cad.json`
@@ -69,7 +69,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L1-e_overwrite_vs_regular-20261211T161455-6fedc3` / 2026-12-11T16:14:55+00:00
 - Configuration: `{"reducer": "operator.add", "writes": "Overwrite + regular"}`
 - Synthetic input: `{"initial_state": "empty (no fields set)"}`
-- Expected (declared before the run): One Overwrite plus one regular update on the same key in one super-step: docs say Overwrite discards the regular update, so notes == ['from overwrite'] (S3-10).
+- Expected (declared before the run): One Overwrite plus one regular update on the same key in one super-step: docs say Overwrite discards the regular update, so notes == ['from overwrite'].
 - Observed: ok: {'notes': ['from overwrite']}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L1-e_overwrite_vs_regular-20261211T161455-6fedc3.json`
 - Failure or limit: Synthetic two- and three-node graphs with deterministic nodes; proves mechanism behaviour in this pinned version only.
@@ -143,7 +143,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L3-a5_unbounded_loop_control-20261211T161503-0d48a6` / 2026-12-11T16:15:03+00:00
 - Configuration: `{"max_retries": null, "recursion_limit": 12}`
 - Synthetic input: `{"initial_evidence": ["EV-NOTE", "EV-IMAGING-ORDER"]}`
-- Expected (declared before the run): Control with no application retry limit and evidence never arriving: the loop stops only at the framework recursion limit, raising GraphRecursionError (docs, S3-12).
+- Expected (declared before the run): Control with no application retry limit and evidence never arriving: the loop stops only at the framework recursion limit, raising GraphRecursionError (docs).
 - Observed: error: GraphRecursionError: Recursion limit of 12 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
 For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L3-a5_unbounded_loop_control-20261211T161503-0d48a6.json`
@@ -153,7 +153,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L3-b1_silent_join_reproduced-20261211T161503-ab7339` / 2026-12-11T16:15:03+00:00
 - Configuration: `{"join": "add_edge(['b','c'], 'd')", "router_returns": ["b"]}`
 - Synthetic input: `{"need_c": false}`
-- Expected (declared before the run): S3-13: conditional edge selects only branch b; node d waits on ['b','c']; d never runs and NO error is raised. Final done == ['a','b'].
+- Expected (declared before the run): conditional edge selects only branch b; node d waits on ['b','c']; d never runs and NO error is raised. Final done == ['a','b'].
 - Observed: ok: {'need_c': False, 'done': ['a', 'b']}; nodes executed (stream updates): ['a', 'b']
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L3-b1_silent_join_reproduced-20261211T161503-ab7339.json`
 - Failure or limit: Deterministic synthetic fixtures; evidence arrival is scripted. Proves routing and loop mechanics in this pinned version only.
@@ -418,7 +418,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L7-a3_retries_exhausted_error_handler_to_manual_review-20261211T161514-4c5a63` / 2026-12-11T16:15:14+00:00
 - Configuration: `{"fault": "ToolUnavailable always", "retry_policy": "max_attempts=2", "handler": true}`
 - Synthetic input: `{"case_id": "CASE-0001", "approval": {"decision": "approve", "reviewer": "reviewer-001"}}`
-- Expected (declared before the run): A retryable failure that never clears, 2 attempts, error handler configured: after the second attempt the handler runs (S3-30) and routes to manual_review inside the same run: no exception reaches the caller, audit keeps ['intake'] plus an error_handler entry, no draft call, no notice.
+- Expected (declared before the run): A retryable failure that never clears, 2 attempts, error handler configured: after the second attempt the handler runs and routes to manual_review inside the same run: no exception reaches the caller, audit keeps ['intake'] plus an error_handler entry, no draft call, no notice.
 - Observed: {"final": "manual_review", "audit": ["intake", "error_handler:eligibility:ToolUnavailable", "escalated:manual_review:eligibility:ToolUnavailable"], "eligibility_attempts": 2, "ledger": {}}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L7-a3_retries_exhausted_error_handler_to_manual_review-20261211T161514-4c5a63.json`
 - Failure or limit: Synthetic pipeline, injected faults, local machine, SQLite file or in-memory checkpointer, deterministic stand-in model. Says nothing about real tool or model failure rates, other backends, or what a regulator would accept as a fallback.
@@ -490,7 +490,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L7-c4_default_durability_crash_observation-20261211T161537-b76076` / 2026-12-11T16:15:37+00:00
 - Configuration: `{"durability": "library default (the library docstring says it defaults to async)", "repeats": 5}`
 - Synthetic input: `{"case_id": "CASE-0001", "approval": {"decision": "approve", "reviewer": "reviewer-001"}}`
-- Expected (declared before the run): OBSERVATION ONLY (no prediction judged): with the default durability, crash in draft right after eligibility; count over 5 repeats how often the eligibility checkpoint survived. Docs (S3-16) say the async default carries a small risk of unwritten checkpoints on a crash. The crash here is injected within microseconds of the step, which is the worst case for a background write.
+- Expected (declared before the run): OBSERVATION ONLY (no prediction judged): with the default durability, crash in draft right after eligibility; count over 5 repeats how often the eligibility checkpoint survived. Docs say the async default carries a small risk of unwritten checkpoints on a crash. The crash here is injected within microseconds of the step, which is the worst case for a background write.
 - Observed: {"eligibility_checkpoint_survived_in": "0 of 5", "runs": [{"exit_code": 137, "audit_after_crash": [], "next": []}, {"exit_code": 137, "audit_after_crash": [], "next": []}, {"exit_code": 137, "audit_after_crash": ["intake"], "next": []}, {"exit_code": 137, "audit_after_crash": [], "next": []}, {"exit_code": 137, "audit_after_crash": [], "next": []}]}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L7-c4_default_durability_crash_observation-20261211T161537-b76076.json`
 - Failure or limit: Synthetic pipeline, injected faults, local machine, SQLite file or in-memory checkpointer, deterministic stand-in model. Says nothing about real tool or model failure rates, other backends, or what a regulator would accept as a fallback.
@@ -499,7 +499,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L7-c5_durability_sync_vs_exit_after_crash-20261211T161528-3e4ea2` / 2026-12-11T16:15:28+00:00
 - Configuration: `{"modes": ["sync", "exit"], "fault": "os._exit(137) after the notice effect"}`
 - Synthetic input: `{"case_id": "CASE-0001", "approval": {"decision": "approve", "reviewer": "reviewer-001"}}`
-- Expected (declared before the run): Durability modes (S3-16), crash in notify during the resume. With durability='sync' the human_review step is checkpointed before the crash: afterwards next == ['notify'] and the approval is in state. With durability='exit' nothing from the resume invocation is saved: afterwards next == ['human_review'] and no approval in state (the approval progress is lost). In both cases the keyed notice count is 1.
+- Expected (declared before the run): Durability modes, crash in notify during the resume. With durability='sync' the human_review step is checkpointed before the crash: afterwards next == ['notify'] and the approval is in state. With durability='exit' nothing from the resume invocation is saved: afterwards next == ['human_review'] and no approval in state (the approval progress is lost). In both cases the keyed notice count is 1.
 - Observed: {"sync": {"exit_code": 137, "state": {"next": ["notify"], "audit": ["intake", "eligibility", "draft:v1", "review:approve:reviewer-001"], "has_draft": true, "reviewer_decision": "approve", "waiting_for_human": false}, "notices": 1}, "exit": {"exit_code": 137, "state": {"next": ["human_review"], "audit": ["intake", "eligibility", "draft:v1"], "has_draft": true, "reviewer_decision": null, "waiting_for_human": true}, "notices": 1}}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L7-c5_durability_sync_vs_exit_after_crash-20261211T161528-3e4ea2.json`
 - Failure or limit: Synthetic pipeline, injected faults, local machine, SQLite file or in-memory checkpointer, deterministic stand-in model. Says nothing about real tool or model failure rates, other backends, or what a regulator would accept as a fallback.
@@ -508,7 +508,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L7-d_pending_writes_successful_branch_not_rerun-20261211T161515-d37104` / 2026-12-11T16:15:15+00:00
 - Configuration: `{"fault": "ToolUnavailable once in flaky_branch", "retry_policy": null}`
 - Synthetic input: `{"graph": "ok_branch || flaky_branch -> join"}`
-- Expected (declared before the run): Pending writes (S3-15): two parallel nodes in one super-step, one fails once. After the failure, a second invoke(None) re-runs ONLY the failed node: ok_branch runs once in total, flaky_branch twice, and the join then completes.
+- Expected (declared before the run): Pending writes: two parallel nodes in one super-step, one fails once. After the failure, a second invoke(None) re-runs ONLY the failed node: ok_branch runs once in total, flaky_branch twice, and the join then completes.
 - Observed: {"first_run": "ToolUnavailable: injected at parallel_b", "state_after_failure_next": ["flaky_branch"], "ledger": {"flaky_branch_run": 2, "ok_branch_run": 1}, "final": {"ok": "done", "flaky": "done", "joined": "yes", "audit": ["flaky_branch", "ok_branch", "join"]}}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L7-d_pending_writes_successful_branch_not_rerun-20261211T161515-d37104.json`
 - Failure or limit: Synthetic pipeline, injected faults, local machine, SQLite file or in-memory checkpointer, deterministic stand-in model. Says nothing about real tool or model failure rates, other backends, or what a regulator would accept as a fallback.
@@ -527,7 +527,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L8-b_replay_from_checkpoint_deterministic_model-20261211T161538-52463d` / 2026-12-11T16:15:38+00:00
 - Configuration: `{"repeats": 20, "case": "CASE-0001", "model": "deterministic", "replay_from": "checkpoint before draft"}`
 - Synthetic input: `{"case_id": "CASE-0001", "approval": {"decision": "approve", "reviewer": "reviewer-001"}}`
-- Expected (declared before the run): Replay 20 times from the checkpoint taken before the draft step (deterministic model): each replay re-executes only draft and reaches the same interrupt (path ['draft','__interrupt__'], 2 steps); intake and eligibility are NOT re-executed; the replayed draft equals the original; the model is attempted 1 + 20 times in total (replay re-executes, it does not read a cache; S3-29).
+- Expected (declared before the run): Replay 20 times from the checkpoint taken before the draft step (deterministic model): each replay re-executes only draft and reaches the same interrupt (path ['draft','__interrupt__'], 2 steps); intake and eligibility are NOT re-executed; the replayed draft equals the original; the model is attempted 1 + 20 times in total (replay re-executes, it does not read a cache; ).
 - Observed: {"table3": {"route_consistency": {"numerator": 20, "denominator": 20, "unit": "runs", "value": 1.0}, "output_consistency_vs_original": {"numerator": 20, "denominator": 20, "unit": "runs", "value": 1.0}, "step_count_per_replay": 1, "replay_latency": {"n": 20, "mean_ms": 0.714, "median_ms": 0.701, "p95_ms": 0.826, "min_ms": 0.623, "max_ms": 0.84}, "tokens_proxy_per_replay": 11, "cost": "N/A (fake model, no billing)"}, "nodes_executed_during_replays": {"draft": 20, "human_review": 20}, "model_attempts_total": 21}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L8-b_replay_from_checkpoint_deterministic_model-20261211T161538-52463d.json`
 - Failure or limit: One fixed synthetic case, deterministic fake model, trivial in-process nodes, InMemorySaver, local machine. Latency is elapsed time of this lab's code only and says nothing about real turnaround; cost is N/A; tokens are a whitespace proxy; consistency here means the same stand-in code gives the same path or output, not clinical correctness.
@@ -536,7 +536,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L8-c_replay_with_varying_model_differs-20261211T161538-ac0ba3` / 2026-12-11T16:15:38+00:00
 - Configuration: `{"repeats": 20, "case": "CASE-0001", "model": "varying stand-in (output depends on call count)"}`
 - Synthetic input: `{"case_id": "CASE-0001", "approval": {"decision": "approve", "reviewer": "reviewer-001"}}`
-- Expected (declared before the run): Replay with a model stand-in whose output changes on every call (a stand-in for a live nondeterministic model): the replayed draft DIFFERS from the original (S3-28), the path is the same, and the earlier checkpoint's recorded state is unchanged by the replay. Recorded state is stable; re-executed output is not.
+- Expected (declared before the run): Replay with a model stand-in whose output changes on every call (a stand-in for a live nondeterministic model): the replayed draft DIFFERS from the original, the path is the same, and the earlier checkpoint's recorded state is unchanged by the replay. Recorded state is stable; re-executed output is not.
 - Observed: {"original_draft": "FICTIONAL DRAFT v1: recommend approve under fictional policy FP-MRI-001 v1 [variant #1]", "replayed_draft": "FICTIONAL DRAFT v1: recommend approve under fictional policy FP-MRI-001 v1 [variant #2]", "replay_path": ["draft", "__interrupt__"], "earlier_checkpoint_unchanged": true, "route_consistency_original_vs_replay": {"numerator": 1, "denominator": 1, "unit": "replays", "value": 1.0}}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L8-c_replay_with_varying_model_differs-20261211T161538-ac0ba3.json`
 - Failure or limit: One fixed synthetic case, deterministic fake model, trivial in-process nodes, InMemorySaver, local machine. Latency is elapsed time of this lab's code only and says nothing about real turnaround; cost is N/A; tokens are a whitespace proxy; consistency here means the same stand-in code gives the same path or output, not clinical correctness.
@@ -545,7 +545,7 @@ For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/erro
 - Run ID / date (UTC): `L8-d_replay_from_final_checkpoint_is_noop-20261211T161538-66bf7a` / 2026-12-11T16:15:38+00:00
 - Configuration: `{"repeats": 20, "case": "CASE-0001", "replay_from": "final checkpoint"}`
 - Synthetic input: `{"case_id": "CASE-0001", "approval": {"decision": "approve", "reviewer": "reviewer-001"}}`
-- Expected (declared before the run): Replay from the FINAL checkpoint of a completed case is a no-op (S3-29): zero node steps, the model-attempt and notice counts do not change.
+- Expected (declared before the run): Replay from the FINAL checkpoint of a completed case is a no-op: zero node steps, the model-attempt and notice counts do not change.
 - Observed: {"steps": 0, "ledger_before": [1, 1, 1], "ledger_after": [1, 1, 1]}
 - Log location: `/Users/pmamidala/Desktop/Chapter5/lab/runs/L8-d_replay_from_final_checkpoint_is_noop-20261211T161538-66bf7a.json`
 - Failure or limit: One fixed synthetic case, deterministic fake model, trivial in-process nodes, InMemorySaver, local machine. Latency is elapsed time of this lab's code only and says nothing about real turnaround; cost is N/A; tokens are a whitespace proxy; consistency here means the same stand-in code gives the same path or output, not clinical correctness.
