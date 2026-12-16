@@ -2,11 +2,23 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from pa_lab.runlog import code_version
 
 RUNS = Path(__file__).parent / "runs"
+
+# Run records declare expectations with pointers to private evidence-row ids (pattern S3-nn, S4-nn).
+# The records themselves are left untouched (they are the evidence); the generated summary drops
+# the pointers so it stands alone.
+_ROW_ID = re.compile(r"(?:,\s*)?\bS[34]-\d{2}\b(?:\s*[,/]\s*S[34]-\d{2})*:?")
+
+
+def scrub(text: str) -> str:
+    out = _ROW_ID.sub("", text)
+    out = re.sub(r"[ ]+\(\s*\)", "", out)
+    return re.sub(r"[ ]{2,}", " ", out).strip()
 
 
 def main() -> None:
@@ -35,10 +47,10 @@ def main() -> None:
                 f"- Run ID / date (UTC): `{r['run_id']}` / {r['date_utc']}",
                 f"- Configuration: `{json.dumps(r['config'], default=str)}`",
                 f"- Synthetic input: `{json.dumps(r['synthetic_input'], default=str)}`",
-                f"- Expected (declared before the run): {r['expected']}",
-                f"- Observed: {r['observed'][:700]}{' …(full text in the JSON record)' if len(r['observed']) > 700 else ''}",
+                f"- Expected (declared before the run): {scrub(r['expected'])}",
+                f"- Observed: {scrub(r['observed'])[:700]}{' …(full text in the JSON record)' if len(scrub(r['observed'])) > 700 else ''}",
                 f"- Log location: `{r['log_location']}`",
-                f"- Failure or limit: {r['limits']}",
+                f"- Failure or limit: {scrub(r['limits'])}",
                 "",
             ]
     (Path(__file__).parent / "RUN_SUMMARY.md").write_text("\n".join(lines))
