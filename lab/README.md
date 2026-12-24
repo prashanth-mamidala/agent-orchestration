@@ -17,7 +17,7 @@ Run from this folder with the pinned environment:
 
 - `pa_lab/`: fictional fixtures, pure reducers, run-record writer. `experiments/`: L1 to L8. `runs/`: one JSON record per run (the record is the log of record) plus `L1.log` to `L5.log` (UTC; only L1 writes a log line, the others are empty by design). `runs/superseded/`: earlier runs on older code (first L1 run had a log timestamp mislabeled as UTC; fixed).
 - Every variant declares its expectation in code before it runs. A missed expectation is recorded, not hidden.
-- No API key, no network calls; model is `FakeListChatModel`. Nothing here is a real patient, payer, policy or clinical criterion.
+- No API key, no network calls; model is `FakeListChatModel`. Nothing in L1 to L8 is a real patient, payer, policy or clinical criterion. `imr_case/` is separate: it uses one published State appeal record with simulated workflow events (see its README).
 
 ## What each result shows (LangGraph, L1 to L5)
 | Lab variant | Mechanism tested |

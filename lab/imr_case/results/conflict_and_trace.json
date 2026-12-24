@@ -1,0 +1,85 @@
+{
+ "langgraph_conflict_reducer": {
+  "coverage": "CONFLICT",
+  "final": "manual_review"
+ },
+ "langgraph_conflict_parallel_no_reducer": "InvalidUpdateError",
+ "langgraph_conflict_sequential": {
+  "coverage": "terminated",
+  "final": "drafted"
+ },
+ "autogen_conflict": {
+  "turns": [
+   "user",
+   "evidence_a",
+   "evidence_b",
+   "draft"
+  ],
+  "draft_agent_received": [
+   "start",
+   "coverage=active",
+   "coverage=terminated"
+  ]
+ },
+ "langgraph_trace_per_invoke_no_crash": [
+  [
+   "intake",
+   "ev_a",
+   "ev_b",
+   "draft",
+   "__interrupt__"
+  ],
+  [
+   "human_review",
+   "apply_edit",
+   "__interrupt__"
+  ],
+  [
+   "human_review",
+   "__interrupt__"
+  ],
+  [
+   "human_review",
+   "notify"
+  ]
+ ],
+ "langgraph_registered_nodes": [
+  "intake",
+  "ev_a",
+  "ev_b",
+  "draft",
+  "human_review",
+  "apply_edit",
+  "notify",
+  "reject",
+  "manual_review"
+ ],
+ "langgraph_state_fields": [
+  "case_id",
+  "source",
+  "source_sha256",
+  "evidence_ids",
+  "draft",
+  "draft_version",
+  "decision",
+  "gate_result",
+  "invalid_attempts",
+  "pending_edit",
+  "final",
+  "audit"
+ ],
+ "langgraph_final_state_keys": [
+  "case_id",
+  "source",
+  "source_sha256",
+  "evidence_ids",
+  "draft",
+  "draft_version",
+  "decision",
+  "gate_result",
+  "invalid_attempts",
+  "pending_edit",
+  "final",
+  "audit"
+ ]
+}

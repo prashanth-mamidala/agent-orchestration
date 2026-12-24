@@ -1,0 +1,46 @@
+{
+  "case_id": "IMR-CASE-A",
+  "service_field": "RequestedService",
+  "case_fields": {
+    "ReportYear": "2019",
+    "DiagnosisCategory": "Digestive System/ GI",
+    "TreatmentCategory": "Pharmacy",
+    "TreatmentSubCategory": "Other",
+    "Type": "Medical Necessity",
+    "IMRType": "Standard",
+    "RequestedService": "hydrocortisone acetate suppositories",
+    "PriorAuthStatement": "A prior authorization request was submitted for hydrocortisone acetate suppository"
+  },
+  "field_origin": {
+    "ReportYear": "dataset field",
+    "DiagnosisCategory": "dataset field",
+    "TreatmentCategory": "dataset field",
+    "TreatmentSubCategory": "dataset field",
+    "Type": "dataset field",
+    "IMRType": "dataset field",
+    "RequestedService": "extracted from the Findings text by the author's test, not a dataset field",
+    "PriorAuthStatement": "excerpt of one Findings sentence, cut before 'on the basis that...', not a dataset field"
+  },
+  "modified": "Modified: one-record subset, selected fields, text extracted from Findings. Not official State data. Workflow events: simulated.",
+  "stage": "external appeal after a health plan denial, not an initial request",
+  "held_out": {
+    "Determination": "Upheld Decision of Health Plan",
+    "DaysToReview": "32",
+    "DaysToAdopt": "50"
+  },
+  "not_used": [
+    "AgeRange",
+    "PatientGender",
+    "DiagnosisSubCategory",
+    "rest of Findings"
+  ],
+  "provenance": {
+    "record_sha256": "8be402e0bd20f3ad859bb3f3f60e42f6e18d7d44723922d60d6f689e00889dd0",
+    "file_sha256": "f68951823f6ffc09566cc190d97b2808e0269a069843efe809a3f5f90d4c893b",
+    "downloaded_utc": "2026-12-24",
+    "url": "https://data.chhs.ca.gov/dataset/independent-medical-review-imr-determinations-trend",
+    "publisher": "California Department of Managed Health Care",
+    "file_last_updated": "2026-06-01",
+    "terms": "https://data.chhs.ca.gov/pages/terms"
+  }
+}
