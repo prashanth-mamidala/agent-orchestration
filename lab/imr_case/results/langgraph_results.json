@@ -1,0 +1,291 @@
+{
+  "case": {
+    "case_id": "IMR-CASE-A",
+    "service_field": "RequestedService",
+    "case_fields": {
+      "ReportYear": "2019",
+      "DiagnosisCategory": "Digestive System/ GI",
+      "TreatmentCategory": "Pharmacy",
+      "TreatmentSubCategory": "Other",
+      "Type": "Medical Necessity",
+      "IMRType": "Standard",
+      "RequestedService": "hydrocortisone acetate suppositories",
+      "PriorAuthStatement": "A prior authorization request was submitted for hydrocortisone acetate suppository"
+    },
+    "field_origin": {
+      "ReportYear": "dataset field",
+      "DiagnosisCategory": "dataset field",
+      "TreatmentCategory": "dataset field",
+      "TreatmentSubCategory": "dataset field",
+      "Type": "dataset field",
+      "IMRType": "dataset field",
+      "RequestedService": "extracted from the Findings text by the author's test, not a dataset field",
+      "PriorAuthStatement": "excerpt of one Findings sentence, cut before 'on the basis that...', not a dataset field"
+    },
+    "modified": "Modified: one-record subset, selected fields, text extracted from Findings. Not official State data. Workflow events: simulated.",
+    "stage": "external appeal after a health plan denial, not an initial request",
+    "held_out": {
+      "Determination": "Upheld Decision of Health Plan",
+      "DaysToReview": "32",
+      "DaysToAdopt": "50"
+    },
+    "not_used": [
+      "AgeRange",
+      "PatientGender",
+      "DiagnosisSubCategory",
+      "rest of Findings"
+    ],
+    "provenance": {
+      "record_sha256": "8be402e0bd20f3ad859bb3f3f60e42f6e18d7d44723922d60d6f689e00889dd0",
+      "file_sha256": "f68951823f6ffc09566cc190d97b2808e0269a069843efe809a3f5f90d4c893b",
+      "downloaded_utc": "2026-12-24",
+      "url": "https://data.chhs.ca.gov/dataset/independent-medical-review-imr-determinations-trend",
+      "publisher": "California Department of Managed Health Care",
+      "file_last_updated": "2026-06-01",
+      "terms": "https://data.chhs.ca.gov/pages/terms"
+    }
+  },
+  "python": "3.12.14",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "dependencies": {
+    "langgraph": "1.3.1",
+    "langchain": "1.5.3",
+    "langchain-core": "1.9.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-prebuilt": "1.1.3",
+    "langsmith": "0.16.10",
+    "autogen-agentchat": "0.7.5",
+    "autogen-core": "0.7.5",
+    "autogen-ext": "0.7.5"
+  },
+  "checks": [
+    {
+      "area": "state",
+      "check": "source fields unchanged",
+      "expected": "State copy equals the published record and its SHA-256 matches",
+      "observed": "ce5e95a6e5c0af9c",
+      "result": "PASS"
+    },
+    {
+      "area": "state",
+      "check": "parallel evidence merge",
+      "expected": "3 distinct evidence references from 4 parallel writes",
+      "observed": [
+        "IMR-CASE-A#request",
+        "IMR-CASE-A#category",
+        "IMR-CASE-A#stage"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "state",
+      "check": "thread isolation",
+      "expected": "Another thread_id sees no state",
+      "observed": {
+        "next": [],
+        "values": {},
+        "n_checkpoints": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "area": "state",
+      "check": "published outcome held out",
+      "expected": "No held-out field name or value reaches state",
+      "observed": [
+        "Determination",
+        "DaysToReview",
+        "DaysToAdopt"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "checkpoint",
+      "check": "resume in a new process",
+      "expected": "New PID sees next=human_review and identical state",
+      "observed": {
+        "pids": [
+          1121,
+          1146
+        ],
+        "checkpoints": 5
+      },
+      "result": "PASS"
+    },
+    {
+      "area": "checkpoint",
+      "check": "no repeat of completed work",
+      "expected": "Draft step ran once across all processes",
+      "observed": 1,
+      "result": "PASS"
+    },
+    {
+      "area": "checkpoint",
+      "check": "resume after hard kill",
+      "expected": "Exit 137 after the notice effect, then continue from notify to the end",
+      "observed": {
+        "next_after_kill": [
+          "notify"
+        ],
+        "final": "notice_released"
+      },
+      "result": "PASS"
+    },
+    {
+      "area": "gate",
+      "check": "stale approval blocked",
+      "expected": "Approval of v1 after edit to v2 is blocked, no notice, gate asks again",
+      "observed": "gate_blocked:stale",
+      "result": "PASS"
+    },
+    {
+      "area": "gate",
+      "check": "unauthorized approval blocked",
+      "expected": "reviewer-999 is blocked with no notice; assigned reviewer then completes with 1 notice",
+      "observed": [
+        "gate_blocked:unauthorized",
+        "review:approve:reviewer-001:v1",
+        "notify:v1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "gate",
+      "check": "two invalid responses escalate",
+      "expected": "Unauthorized then malformed ends in manual_review with 0 notices",
+      "observed": [
+        "gate_blocked:unauthorized",
+        "gate_blocked:malformed",
+        "escalated"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "gate",
+      "check": "negative control, validation off",
+      "expected": "The same bad approval releases 1 notice, so the block comes from application code",
+      "observed": [
+        "review:approve:reviewer-999:v2",
+        "notify:v2"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "idempotency",
+      "check": "one notice after crash and re-run",
+      "expected": "2 attempts, 1 notice",
+      "observed": {
+        "attempts": 2,
+        "sent": 1
+      },
+      "result": "PASS"
+    },
+    {
+      "area": "idempotency",
+      "check": "duplicate approval after completion",
+      "expected": "Resuming a finished case adds no notice",
+      "observed": 1,
+      "result": "PASS"
+    },
+    {
+      "area": "idempotency",
+      "check": "negative control, no key",
+      "expected": "Without the key the same crash gives 2 notices",
+      "observed": 2,
+      "result": "PASS"
+    },
+    {
+      "area": "audit",
+      "check": "timeline rebuilt from the log alone",
+      "expected": "Rebuilt events equal the checkpointed trail, and the first entry carries the source hash",
+      "observed": [
+        "intake",
+        "draft:v1",
+        "review:edit:reviewer-001:v1",
+        "edit_applied:v2",
+        "gate_blocked:stale",
+        "review:approve:reviewer-001:v2",
+        "notify:v2"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "audit",
+      "check": "crash visible in the log",
+      "expected": "Notice entry records that the key already existed",
+      "observed": {
+        "case_id": "IMR-CASE-A",
+        "key": "IMR-CASE-A:notice:v2",
+        "result": "already_sent_key_matched"
+      },
+      "result": "PASS"
+    },
+    {
+      "area": "audit",
+      "check": "hash chain intact",
+      "expected": "Chain verifies",
+      "observed": 7,
+      "result": "PASS"
+    },
+    {
+      "area": "audit",
+      "check": "edited entry detected",
+      "expected": "Changing the stale entry breaks the chain at that entry",
+      "observed": {
+        "first_bad_seq": 5
+      },
+      "result": "PASS"
+    },
+    {
+      "area": "audit",
+      "check": "removed last entry",
+      "expected": "Chain alone does not detect it (known limit); comparison with checkpoints does",
+      "observed": "chain ok, checkpoint comparison differs",
+      "result": "PASS"
+    }
+  ],
+  "durability": "sync",
+  "observation_default_async_durability_crash_x5": [
+    {
+      "next_after_kill": [
+        "human_review"
+      ],
+      "final": null,
+      "notices": 1,
+      "review_entries_in_log": 1
+    },
+    {
+      "next_after_kill": [
+        "human_review"
+      ],
+      "final": "notice_released",
+      "notices": 1,
+      "review_entries_in_log": 2
+    },
+    {
+      "next_after_kill": [
+        "human_review"
+      ],
+      "final": "notice_released",
+      "notices": 1,
+      "review_entries_in_log": 2
+    },
+    {
+      "next_after_kill": [
+        "human_review"
+      ],
+      "final": "notice_released",
+      "notices": 1,
+      "review_entries_in_log": 2
+    },
+    {
+      "next_after_kill": [],
+      "final": "notice_released",
+      "notices": 1,
+      "review_entries_in_log": 1
+    }
+  ],
+  "passed": 19,
+  "total": 19
+}

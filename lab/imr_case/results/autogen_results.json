@@ -1,0 +1,70 @@
+{
+  "framework": "autogen-agentchat 0.7.5",
+  "python": "3.12.14",
+  "checks": [
+    {
+      "area": "state",
+      "check": "case text in saved team state; other thread_id has none",
+      "result": "PASS",
+      "observed": [
+        "user",
+        "intake",
+        "eligibility",
+        "draft",
+        "review_gate"
+      ]
+    },
+    {
+      "area": "checkpoint",
+      "check": "application-written store, resume in a new process, draft ran once",
+      "result": "PASS",
+      "observed": {
+        "pids": [
+          925,
+          989
+        ]
+      }
+    },
+    {
+      "area": "gate",
+      "check": "approval naming the wrong draft version (0, current 1) blocked, 0 notices",
+      "result": "PASS",
+      "observed": "Text 'BLOCKED' mentioned"
+    },
+    {
+      "area": "gate",
+      "check": "unauthorized reviewer blocked, 0 notices",
+      "result": "PASS",
+      "observed": "Text 'BLOCKED' mentioned"
+    },
+    {
+      "area": "gate",
+      "check": "negative control, validation off: notice released",
+      "result": "PASS",
+      "observed": "Text 'NOTICE_SENT' mentioned"
+    },
+    {
+      "area": "idempotency",
+      "check": "resumed twice from the same checkpoint: 2 attempts, 1 notice",
+      "result": "PASS",
+      "observed": {
+        "attempts": 2,
+        "sent": 1
+      }
+    },
+    {
+      "area": "audit",
+      "check": "order, reviewer reply and notice read back from the saved message thread",
+      "result": "PASS",
+      "observed": [
+        "user",
+        "intake",
+        "eligibility",
+        "draft",
+        "review_gate",
+        "reviewer",
+        "notify"
+      ]
+    }
+  ]
+}

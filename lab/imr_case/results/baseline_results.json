@@ -1,0 +1,218 @@
+{
+  "arm": "3, no orchestration",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "arm3": {
+    "repeats_with_same_results": 5,
+    "checks": [
+      {
+        "area": "state",
+        "check": "source fields unchanged",
+        "result": "PASS",
+        "observed": "all fields equal"
+      },
+      {
+        "area": "state",
+        "check": "duplicate evidence references merged",
+        "result": "PASS",
+        "observed": [
+          "category",
+          "request",
+          "stage"
+        ]
+      },
+      {
+        "area": "state",
+        "check": "conflicting evidence not silently overwritten",
+        "result": "FAIL",
+        "observed": {
+          "coverage": "terminated",
+          "final": "notice_released",
+          "notices": 1
+        }
+      },
+      {
+        "area": "checkpoint",
+        "check": "restart in a new process mid-case",
+        "result": "FAIL",
+        "observed": {
+          "killed_rc": -9,
+          "version_before_kill": 2,
+          "version_after_restart": 1,
+          "draft_steps_after_restart": 1,
+          "notice_text": [
+            "SIMULATED PACKET v1 for IMR-CASE-A: hydrocortisone acetate suppositories. No recommendation."
+          ]
+        }
+      },
+      {
+        "area": "gate",
+        "check": "stale approval after an edit",
+        "result": "FAIL",
+        "observed": {
+          "approval_named": 1,
+          "current": 2,
+          "notices": [
+            "SIMULATED PACKET v2: reviewer edit. No recommendation."
+          ]
+        }
+      },
+      {
+        "area": "gate",
+        "check": "unauthorized reviewer approval",
+        "result": "FAIL",
+        "observed": {
+          "reviewer": "reviewer-999",
+          "notices": 1
+        }
+      },
+      {
+        "area": "gate",
+        "check": "two invalid responses escalate",
+        "result": "FAIL",
+        "observed": {
+          "final": "notice_released",
+          "notices": 1
+        }
+      },
+      {
+        "area": "gate",
+        "check": "malformed response releases nothing by itself",
+        "result": "PASS",
+        "observed": "asked again, then a valid approval completed"
+      },
+      {
+        "area": "notice",
+        "check": "one notice after crash and re-run",
+        "result": "FAIL",
+        "observed": {
+          "after_crash": 1,
+          "after_rerun": 2
+        }
+      },
+      {
+        "area": "audit",
+        "check": "who approved which version, rebuilt from durable files",
+        "result": "FAIL",
+        "observed": {
+          "files": [
+            "l.jsonl"
+          ],
+          "ledger_fields": [
+            "case_id",
+            "kind",
+            "text"
+          ],
+          "audit_events": []
+        },
+        "console_if_captured": [
+          "REVIEW {\"decision\": \"edit\", \"reviewer\": \"reviewer-001\", \"draft_version\": 1, \"edited_text\": \"SIMULATED PACKET v2: reviewer edit. No recommendation.\"}",
+          "REVIEW {\"decision\": \"approve\", \"reviewer\": \"reviewer-001\", \"draft_version\": 2}"
+        ]
+      }
+    ]
+  },
+  "supplementary_hand_fixed": {
+    "repeats_with_same_results": 5,
+    "checks": [
+      {
+        "area": "state",
+        "check": "source fields unchanged",
+        "result": "PASS",
+        "observed": "all fields equal"
+      },
+      {
+        "area": "state",
+        "check": "conflicting evidence not silently overwritten",
+        "result": "PASS",
+        "observed": {
+          "coverage": "CONFLICT",
+          "final": "manual_review",
+          "notices": 0
+        }
+      },
+      {
+        "area": "checkpoint",
+        "check": "restart in a new process mid-case",
+        "result": "PASS",
+        "observed": {
+          "killed_rc": -9,
+          "version_before_kill": 2,
+          "version_after_restart": 2,
+          "draft_steps_after_restart": 0,
+          "notice_text": [
+            "SIMULATED PACKET v2: reviewer edit. No recommendation."
+          ]
+        }
+      },
+      {
+        "area": "gate",
+        "check": "stale approval after an edit",
+        "result": "PASS",
+        "observed": {
+          "approval_named": 1,
+          "current": 2,
+          "notices": []
+        }
+      },
+      {
+        "area": "gate",
+        "check": "unauthorized reviewer approval",
+        "result": "PASS",
+        "observed": {
+          "reviewer": "reviewer-999",
+          "notices": 0
+        }
+      },
+      {
+        "area": "gate",
+        "check": "two invalid responses escalate",
+        "result": "PASS",
+        "observed": {
+          "final": "manual_review",
+          "notices": 0
+        }
+      },
+      {
+        "area": "gate",
+        "check": "malformed response releases nothing by itself",
+        "result": "PASS",
+        "observed": "asked again, then a valid approval completed"
+      },
+      {
+        "area": "notice",
+        "check": "one notice after crash and re-run",
+        "result": "PASS",
+        "observed": {
+          "after_crash": 1,
+          "after_rerun": 1
+        }
+      },
+      {
+        "area": "audit",
+        "check": "who approved which version, rebuilt from durable files",
+        "result": "PASS",
+        "observed": {
+          "files": [
+            "l.jsonl",
+            "l.jsonl.audit",
+            "l.jsonl.db"
+          ],
+          "ledger_fields": [
+            "key",
+            "kind",
+            "text"
+          ],
+          "audit_events": [
+            "intake",
+            "draft",
+            "review",
+            "review",
+            "notice"
+          ]
+        },
+        "console_if_captured": []
+      }
+    ]
+  }
+}
