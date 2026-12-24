@@ -42,9 +42,9 @@ No network or API key is needed after installation. Each run overwrites its file
 | LangGraph | 19 of 19 checks passed with `durability="sync"` |
 | AutoGen | 7 of 7 checks passed, on a smaller set of checks |
 | Plain script | 3 of 10 checks passed, 7 failed |
-| Plain script fixed by hand (supplementary) | 9 of 9 checks passed |
+| Plain script fixed by hand (supplementary) | 9 of 9 checks passed. The evidence merge step was dropped from this version, so the duplicate evidence check was not run |
 
-- With LangGraph's default durability, 4 of 5 hard kills lost the saved approval after the notice had gone out. This count can vary between runs.
+- With LangGraph's default durability, the completed review step was not saved in 4 of 5 hard kills, although the notice had gone out. In 3 of those 4, the stored reviewer reply let the run finish without a new approval, and the log then held two review entries for one approval. In 1, the run waited for a new approval. These counts can vary between runs.
 - LangGraph supplied checkpoint, pause and resume. Approval checks, the notice key, the audit log and the conflict rule were application code.
 - The conflict check for LangGraph and AutoGen ran in small separate flows.
 
