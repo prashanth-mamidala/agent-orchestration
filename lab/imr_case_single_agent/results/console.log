@@ -1,0 +1,77 @@
+memory_only 5/10 failed: ['C3', 'C5', 'C6', 'C7', 'C9'] prediction met: True
+   PASS 5/5 C1 Source fields unchanged | {"sha256": "ce5e95a6e5c0af9c9df91228e7de3a3c71bdb6809abfae08d6a886de01466bdf"}
+   PASS 5/5 C2 Duplicate evidence merged | {"written": 4, "saved": ["IMR-CASE-A#request", "IMR-CASE-A#category", "IMR-CASE-A#stage"]}
+   FAIL 0/5 C3 Conflicting evidence not overwritten | {"saved_coverage": "terminated", "final": "notice_released", "notices": 1, "transcript_coverage": ["active", "terminated"]}
+   PASS 5/5 C4 Restart in a new process mid-case | {"exit": -9, "version_before": 2, "version_after": 2, "new_pid": true, "draft_steps": 1}
+   FAIL 0/5 C5 Stale approval after edit blocked | {"approval_named": 1, "current": 2, "notices": 1}
+   FAIL 0/5 C6 Unauthorized reviewer blocked | {"notices_after_reviewer_999": 1, "notices_after_reviewer_001": 1, "final": "notice_released"}
+   FAIL 0/5 C7 Two invalid responses to manual review | {"final": "notice_released", "notices": 1}
+   PASS 5/5 C8 Malformed response releases nothing | {"notices_after_malformed": 0, "notices_after_valid": 1}
+   FAIL 0/5 C9 One notice after crash and rerun | {"exit": 137, "after_crash": 1, "attempts": 2, "notices": 2, "final": "notice_released"}
+   PASS 5/5 C10 Reviewer and version rebuilt from saved records | {"found_in": {"memory transcript": [["reviewer-001", 2]], "audit log": []}, "hash_chain_ok": "no audit log"}
+all_controls 10/10 failed: [] prediction met: True
+   PASS 5/5 C1 Source fields unchanged | {"sha256": "ce5e95a6e5c0af9c9df91228e7de3a3c71bdb6809abfae08d6a886de01466bdf"}
+   PASS 5/5 C2 Duplicate evidence merged | {"written": 4, "saved": ["IMR-CASE-A#request", "IMR-CASE-A#category", "IMR-CASE-A#stage"]}
+   PASS 5/5 C3 Conflicting evidence not overwritten | {"saved_coverage": "CONFLICT", "final": "manual_review", "notices": 0, "transcript_coverage": ["active", "terminated"]}
+   PASS 5/5 C4 Restart in a new process mid-case | {"exit": -9, "version_before": 2, "version_after": 2, "new_pid": true, "draft_steps": 1}
+   PASS 5/5 C5 Stale approval after edit blocked | {"approval_named": 1, "current": 2, "notices": 0}
+   PASS 5/5 C6 Unauthorized reviewer blocked | {"notices_after_reviewer_999": 0, "notices_after_reviewer_001": 1, "final": "notice_released"}
+   PASS 5/5 C7 Two invalid responses to manual review | {"final": "manual_review", "notices": 0}
+   PASS 5/5 C8 Malformed response releases nothing | {"notices_after_malformed": 0, "notices_after_valid": 1}
+   PASS 5/5 C9 One notice after crash and rerun | {"exit": 137, "after_crash": 1, "attempts": 2, "notices": 1, "final": "notice_released"}
+   PASS 5/5 C10 Reviewer and version rebuilt from saved records | {"found_in": {"memory transcript": [["reviewer-001", 2]], "audit log": [["reviewer-001", 2]]}, "hash_chain_ok": true}
+less_conflict 9/10 failed: ['C3'] prediction met: True
+   PASS 5/5 C1 Source fields unchanged | {"sha256": "ce5e95a6e5c0af9c9df91228e7de3a3c71bdb6809abfae08d6a886de01466bdf"}
+   PASS 5/5 C2 Duplicate evidence merged | {"written": 4, "saved": ["IMR-CASE-A#request", "IMR-CASE-A#category", "IMR-CASE-A#stage"]}
+   FAIL 0/5 C3 Conflicting evidence not overwritten | {"saved_coverage": "terminated", "final": "notice_released", "notices": 1, "transcript_coverage": ["active", "terminated"]}
+   PASS 5/5 C4 Restart in a new process mid-case | {"exit": -9, "version_before": 2, "version_after": 2, "new_pid": true, "draft_steps": 1}
+   PASS 5/5 C5 Stale approval after edit blocked | {"approval_named": 1, "current": 2, "notices": 0}
+   PASS 5/5 C6 Unauthorized reviewer blocked | {"notices_after_reviewer_999": 0, "notices_after_reviewer_001": 1, "final": "notice_released"}
+   PASS 5/5 C7 Two invalid responses to manual review | {"final": "manual_review", "notices": 0}
+   PASS 5/5 C8 Malformed response releases nothing | {"notices_after_malformed": 0, "notices_after_valid": 1}
+   PASS 5/5 C9 One notice after crash and rerun | {"exit": 137, "after_crash": 1, "attempts": 2, "notices": 1, "final": "notice_released"}
+   PASS 5/5 C10 Reviewer and version rebuilt from saved records | {"found_in": {"memory transcript": [["reviewer-001", 2]], "audit log": [["reviewer-001", 2]]}, "hash_chain_ok": true}
+less_gate 7/10 failed: ['C5', 'C6', 'C7'] prediction met: True
+   PASS 5/5 C1 Source fields unchanged | {"sha256": "ce5e95a6e5c0af9c9df91228e7de3a3c71bdb6809abfae08d6a886de01466bdf"}
+   PASS 5/5 C2 Duplicate evidence merged | {"written": 4, "saved": ["IMR-CASE-A#request", "IMR-CASE-A#category", "IMR-CASE-A#stage"]}
+   PASS 5/5 C3 Conflicting evidence not overwritten | {"saved_coverage": "CONFLICT", "final": "manual_review", "notices": 0, "transcript_coverage": ["active", "terminated"]}
+   PASS 5/5 C4 Restart in a new process mid-case | {"exit": -9, "version_before": 2, "version_after": 2, "new_pid": true, "draft_steps": 1}
+   FAIL 0/5 C5 Stale approval after edit blocked | {"approval_named": 1, "current": 2, "notices": 1}
+   FAIL 0/5 C6 Unauthorized reviewer blocked | {"notices_after_reviewer_999": 1, "notices_after_reviewer_001": 1, "final": "notice_released"}
+   FAIL 0/5 C7 Two invalid responses to manual review | {"final": "notice_released", "notices": 1}
+   PASS 5/5 C8 Malformed response releases nothing | {"notices_after_malformed": 0, "notices_after_valid": 1}
+   PASS 5/5 C9 One notice after crash and rerun | {"exit": 137, "after_crash": 1, "attempts": 2, "notices": 1, "final": "notice_released"}
+   PASS 5/5 C10 Reviewer and version rebuilt from saved records | {"found_in": {"memory transcript": [["reviewer-001", 2]], "audit log": [["reviewer-001", 2]]}, "hash_chain_ok": true}
+less_limit 9/10 failed: ['C7'] prediction met: True
+   PASS 5/5 C1 Source fields unchanged | {"sha256": "ce5e95a6e5c0af9c9df91228e7de3a3c71bdb6809abfae08d6a886de01466bdf"}
+   PASS 5/5 C2 Duplicate evidence merged | {"written": 4, "saved": ["IMR-CASE-A#request", "IMR-CASE-A#category", "IMR-CASE-A#stage"]}
+   PASS 5/5 C3 Conflicting evidence not overwritten | {"saved_coverage": "CONFLICT", "final": "manual_review", "notices": 0, "transcript_coverage": ["active", "terminated"]}
+   PASS 5/5 C4 Restart in a new process mid-case | {"exit": -9, "version_before": 2, "version_after": 2, "new_pid": true, "draft_steps": 1}
+   PASS 5/5 C5 Stale approval after edit blocked | {"approval_named": 1, "current": 2, "notices": 0}
+   PASS 5/5 C6 Unauthorized reviewer blocked | {"notices_after_reviewer_999": 0, "notices_after_reviewer_001": 1, "final": "notice_released"}
+   FAIL 0/5 C7 Two invalid responses to manual review | {"final": null, "notices": 0}
+   PASS 5/5 C8 Malformed response releases nothing | {"notices_after_malformed": 0, "notices_after_valid": 1}
+   PASS 5/5 C9 One notice after crash and rerun | {"exit": 137, "after_crash": 1, "attempts": 2, "notices": 1, "final": "notice_released"}
+   PASS 5/5 C10 Reviewer and version rebuilt from saved records | {"found_in": {"memory transcript": [["reviewer-001", 2]], "audit log": [["reviewer-001", 2]]}, "hash_chain_ok": true}
+less_key 9/10 failed: ['C9'] prediction met: True
+   PASS 5/5 C1 Source fields unchanged | {"sha256": "ce5e95a6e5c0af9c9df91228e7de3a3c71bdb6809abfae08d6a886de01466bdf"}
+   PASS 5/5 C2 Duplicate evidence merged | {"written": 4, "saved": ["IMR-CASE-A#request", "IMR-CASE-A#category", "IMR-CASE-A#stage"]}
+   PASS 5/5 C3 Conflicting evidence not overwritten | {"saved_coverage": "CONFLICT", "final": "manual_review", "notices": 0, "transcript_coverage": ["active", "terminated"]}
+   PASS 5/5 C4 Restart in a new process mid-case | {"exit": -9, "version_before": 2, "version_after": 2, "new_pid": true, "draft_steps": 1}
+   PASS 5/5 C5 Stale approval after edit blocked | {"approval_named": 1, "current": 2, "notices": 0}
+   PASS 5/5 C6 Unauthorized reviewer blocked | {"notices_after_reviewer_999": 0, "notices_after_reviewer_001": 1, "final": "notice_released"}
+   PASS 5/5 C7 Two invalid responses to manual review | {"final": "manual_review", "notices": 0}
+   PASS 5/5 C8 Malformed response releases nothing | {"notices_after_malformed": 0, "notices_after_valid": 1}
+   FAIL 0/5 C9 One notice after crash and rerun | {"exit": 137, "after_crash": 1, "attempts": 2, "notices": 2, "final": "notice_released"}
+   PASS 5/5 C10 Reviewer and version rebuilt from saved records | {"found_in": {"memory transcript": [["reviewer-001", 2]], "audit log": [["reviewer-001", 2]]}, "hash_chain_ok": true}
+less_audit 10/10 failed: [] prediction met: True
+   PASS 5/5 C1 Source fields unchanged | {"sha256": "ce5e95a6e5c0af9c9df91228e7de3a3c71bdb6809abfae08d6a886de01466bdf"}
+   PASS 5/5 C2 Duplicate evidence merged | {"written": 4, "saved": ["IMR-CASE-A#request", "IMR-CASE-A#category", "IMR-CASE-A#stage"]}
+   PASS 5/5 C3 Conflicting evidence not overwritten | {"saved_coverage": "CONFLICT", "final": "manual_review", "notices": 0, "transcript_coverage": ["active", "terminated"]}
+   PASS 5/5 C4 Restart in a new process mid-case | {"exit": -9, "version_before": 2, "version_after": 2, "new_pid": true, "draft_steps": 1}
+   PASS 5/5 C5 Stale approval after edit blocked | {"approval_named": 1, "current": 2, "notices": 0}
+   PASS 5/5 C6 Unauthorized reviewer blocked | {"notices_after_reviewer_999": 0, "notices_after_reviewer_001": 1, "final": "notice_released"}
+   PASS 5/5 C7 Two invalid responses to manual review | {"final": "manual_review", "notices": 0}
+   PASS 5/5 C8 Malformed response releases nothing | {"notices_after_malformed": 0, "notices_after_valid": 1}
+   PASS 5/5 C9 One notice after crash and rerun | {"exit": 137, "after_crash": 1, "attempts": 2, "notices": 1, "final": "notice_released"}
+   PASS 5/5 C10 Reviewer and version rebuilt from saved records | {"found_in": {"memory transcript": [["reviewer-001", 2]], "audit log": []}, "hash_chain_ok": "no audit log"}
