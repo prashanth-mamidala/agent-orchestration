@@ -1,0 +1,7 @@
+single agent, memory only: 100 = agent, memory, tools 85 + notice ledger helper 15
+application controls: 88 = wrappers 51 + reused gate 10 + reused conflict rule 6 + reused audit log 21
+single agent, all controls: 188
+plain script 49
+plain script fixed by hand 82
+LangGraph arm 131 = graph 81 + helpers 50
+AutoGen arm 95 = store 35 + agents, team, gate, notice key 60

@@ -1,0 +1,21 @@
+PASS state | source fields unchanged | ce5e95a6e5c0af9c
+PASS state | parallel evidence merge | ['IMR-CASE-A#request', 'IMR-CASE-A#category', 'IMR-CASE-A#stage']
+PASS state | thread isolation | {'next': [], 'values': {}, 'n_checkpoints': 0}
+PASS state | published outcome held out | ['Determination', 'DaysToReview', 'DaysToAdopt']
+PASS checkpoint | resume in a new process | {'pids': [29767, 29793], 'checkpoints': 5}
+PASS checkpoint | no repeat of completed work | 1
+PASS checkpoint | resume after hard kill | {'next_after_kill': ['notify'], 'final': 'notice_released'}
+PASS gate | stale approval blocked | gate_blocked:stale
+PASS gate | unauthorized approval blocked | ['gate_blocked:unauthorized', 'review:approve:reviewer-001:v1', 'notify:v1']
+PASS gate | two invalid responses escalate | ['gate_blocked:unauthorized', 'gate_blocked:malformed', 'escalated']
+PASS gate | negative control, validation off | ['review:approve:reviewer-999:v2', 'notify:v2']
+PASS idempotency | one notice after crash and re-run | {'attempts': 2, 'sent': 1}
+PASS idempotency | duplicate approval after completion | 1
+PASS idempotency | negative control, no key | 2
+PASS audit | timeline rebuilt from the log alone | ['intake', 'draft:v1', 'review:edit:reviewer-001:v1', 'edit_applied:v2', 'gate_blocked:stale', 'review:approve:reviewer-001:v2', 'notify:v2']
+PASS audit | crash visible in the log | {'case_id': 'IMR-CASE-A', 'key': 'IMR-CASE-A:notice:v2', 'result': 'already_sent_key_matched'}
+PASS audit | hash chain intact | 7
+PASS audit | edited entry detected | {'first_bad_seq': 5}
+PASS audit | removed last entry | chain ok, checkpoint comparison differs
+19 / 19
+OBSERVATION async x5: [{'next_after_kill': ['human_review'], 'final': None, 'notices': 1, 'review_entries_in_log': 1}, {'next_after_kill': ['notify'], 'final': 'notice_released', 'notices': 1, 'review_entries_in_log': 1}, {'next_after_kill': ['human_review'], 'final': None, 'notices': 1, 'review_entries_in_log': 1}, {'next_after_kill': ['human_review'], 'final': None, 'notices': 1, 'review_entries_in_log': 1}, {'next_after_kill': ['human_review'], 'final': None, 'notices': 1, 'review_entries_in_log': 1}]
